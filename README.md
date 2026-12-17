@@ -13,6 +13,14 @@ Design and bootstrap phase. All capabilities are planned; no implementation, pro
 - cancellation
 - external coding agent adapters
 
+## Security and correctness requirements
+
+Authenticate transport independently of session identifiers; bound messages and negotiate versions; external agents cannot expand grants.
+
+## Qualification criteria
+
+Test incompatible versions, replayed events, malformed messages and cancellation. Record exact revisions, commands and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Exchange a transcript with a mock external agent.
@@ -36,4 +44,4 @@ Local-first, explicit permissions, bounded resources, reproducible evidence and 
 
 ## Contributing
 
-Use focused pull requests, document limitations and distinguish executed tests from planned work. Licensing will be established separately.
+Use focused pull requests, document limitations and distinguish executed tests from planned work. Licensing remains pending; public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
