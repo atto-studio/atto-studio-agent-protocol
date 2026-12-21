@@ -1,0 +1,9 @@
+[package]
+name = "atto-studio-agent-protocol-contract"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "README contract tests for atto-studio-agent-protocol."
+
+[workspace]
+resolver = "2"
