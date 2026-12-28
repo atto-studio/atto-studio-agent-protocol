@@ -1,0 +1,49 @@
+// Illustrative sketch for atto-studio-agent-protocol: how an agent
+// session and its edit proposals could look in Atto once the protocol
+// has a concrete surface syntax. Design goal, not yet executable.
+
+define pub module agent_protocol as
+
+  define enum ProposalStatus as
+    Proposed
+    Approved
+    Rejected
+  end
+
+  define enum StopReason as
+    Cancelled
+    Budget
+    Empty
+    TooLarge
+  end
+
+  // One proposal: a target document, the revision it was produced
+  // against, and the full replacement text. Mirrors Patch in
+  // atto-studio-protocol.rs.
+  define class Proposal as
+    int document: 0
+    int revision: 0
+    string replacement: ""
+    ProposalStatus status: ProposalStatus.Proposed
+  end
+
+  pub fnc describe(ProposalStatus status) -> string ::
+    return match status over
+      ProposalStatus.Proposed -> "proposed"
+      ProposalStatus.Approved -> "approved"
+      ProposalStatus.Rejected -> "rejected"
+    end
+  end
+
+  // The propose loop halts for exactly one of these reasons, checked
+  // in this order: Cancelled, Budget, Empty, TooLarge.
+  pub fnc stop_label(StopReason reason) -> string ::
+    return match reason over
+      StopReason.Cancelled -> "cancelled"
+      StopReason.Budget    -> "budget-exhausted"
+      StopReason.Empty     -> "no-proposals"
+      StopReason.TooLarge  -> "proposal-too-large"
+    end
+  end
+
+end
