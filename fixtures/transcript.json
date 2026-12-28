@@ -1,0 +1,1 @@
+{"version":{"major":1,"minor":0},"message":{"type":"transcript","events":[{"seq":1,"session_id":"agent-1","kind":{"kind":"message_delta","text":"working"}},{"seq":2,"session_id":"agent-1","kind":{"kind":"turn_completed"}}]}}
